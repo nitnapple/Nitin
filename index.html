@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nitin Kumar - Portfolio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Base Font Override */
+        body {
+            font-family: "Times New Roman", Times, serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Smooth section transitions */
+        section {
+            scroll-margin-top: 80px;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-600 selection:bg-cyan-100 selection:text-cyan-900 relative">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-transparent py-6">
+        <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-tighter text-slate-900">
+                NK<span class="text-cyan-600">.</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium" id="nav-links">
+                <button onclick="scrollToSection('home')" data-target="home" class="nav-btn transition-colors hover:text-cyan-600 text-cyan-600">Home</button>
+                <button onclick="scrollToSection('about')" data-target="about" class="nav-btn transition-colors hover:text-cyan-600 text-slate-500">About</button>
+                <button onclick="scrollToSection('experience')" data-target="experience" class="nav-btn transition-colors hover:text-cyan-600 text-slate-500">Experience</button>
+                <button onclick="scrollToSection('education')" data-target="education" class="nav-btn transition-colors hover:text-cyan-600 text-slate-500">Education</button>
+                <button onclick="scrollToSection('skills')" data-target="skills" class="nav-btn transition-colors hover:text-cyan-600 text-slate-500">Skills</button>
+                <button onclick="scrollToSection('contact')" data-target="contact" class="nav-btn transition-colors hover:text-cyan-600 text-slate-500">Contact</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative pt-20">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-200/40 rounded-full blur-3xl opacity-50 mix-blend-multiply"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-200/40 rounded-full blur-3xl opacity-50 mix-blend-multiply"></div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto px-6 text-center z-10">
+            <div class="inline-flex items-center space-x-2 bg-white border border-slate-200 px-4 py-2 rounded-full mb-8 text-cyan-600 text-sm font-medium shadow-sm">
+                <i data-lucide="award" class="w-4 h-4"></i>
+                <span>Best Class Representative (2024)</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold text-slate-900 tracking-tight mb-6 leading-tight">
+                Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-blue-600">Nitin Kumar</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-600 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+                Political Science Student <span class="text-slate-300">|</span> Data Analyst <span class="text-slate-300">|</span> Researcher
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button 
+                    onclick="scrollToSection('about')"
+                    class="px-8 py-3 bg-cyan-500 hover:bg-cyan-600 text-white font-semibold rounded-lg transition-all transform hover:-translate-y-1 shadow-[0_4px_14px_0_rgba(6,182,212,0.39)]"
+                >
+                    Discover My Work
+                </button>
+                <button 
+                    onclick="scrollToSection('contact')"
+                    class="px-8 py-3 bg-white border border-slate-300 hover:border-cyan-500 hover:text-cyan-600 text-slate-700 font-semibold rounded-lg transition-all shadow-sm"
+                >
+                    Contact Me
+                </button>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce cursor-pointer text-slate-400 hover:text-cyan-600" onclick="scrollToSection('about')">
+            <i data-lucide="chevron-down" class="w-8 h-8"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-slate-100/50 border-y border-slate-200/60">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center space-x-4 mb-12">
+                <i data-lucide="user" class="text-cyan-500 w-8 h-8"></i>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900">About Me</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 text-lg text-slate-600 leading-relaxed">
+                    <p>
+                        I am a final year Political Science student at Hindu College, University of Delhi. My academic interests span across <strong class="text-slate-900 font-semibold">foreign policy and international relations</strong>.
+                    </p>
+                    <p>
+                        I bring a unique blend of analytical rigor and creativity. I am proficient in <strong class="text-cyan-600 font-semibold">Excel, Power BI, and SQL</strong> for data analysis and insight generation. With a working knowledge of consulting frameworks like SWOT, MECE, and Porter's Five Forces, I excel at structuring effective business solutions.
+                    </p>
+                    <p>
+                        Beyond academics, I am deeply passionate about cybersecurity, cultural studies, and exploring the fascinating intersection where <strong class="text-slate-900 font-semibold">technology meets geopolitics</strong>.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-white border border-slate-200 p-6 rounded-xl hover:border-cyan-500/50 hover:shadow-md transition-all group">
+                        <i data-lucide="globe" class="text-slate-400 group-hover:text-cyan-500 mb-4 transition-colors w-7 h-7"></i>
+                        <h3 class="text-slate-900 font-semibold mb-2">Geopolitics</h3>
+                        <p class="text-sm text-slate-500">Foreign policy & tech's role in global relations.</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 p-6 rounded-xl hover:border-blue-500/50 hover:shadow-md transition-all group">
+                        <i data-lucide="database" class="text-slate-400 group-hover:text-blue-500 mb-4 transition-colors w-7 h-7"></i>
+                        <h3 class="text-slate-900 font-semibold mb-2">Data Analysis</h3>
+                        <p class="text-sm text-slate-500">Extracting insights using SQL, Excel & Power BI.</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 p-6 rounded-xl hover:border-emerald-500/50 hover:shadow-md transition-all group">
+                        <i data-lucide="shield" class="text-slate-400 group-hover:text-emerald-500 mb-4 transition-colors w-7 h-7"></i>
+                        <h3 class="text-slate-900 font-semibold mb-2">Cybersecurity</h3>
+                        <p class="text-sm text-slate-500">Enthusiast of emerging tech and digital security.</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 p-6 rounded-xl hover:border-purple-500/50 hover:shadow-md transition-all group">
+                        <i data-lucide="camera" class="text-slate-400 group-hover:text-purple-500 mb-4 transition-colors w-7 h-7"></i>
+                        <h3 class="text-slate-900 font-semibold mb-2">Visual Arts</h3>
+                        <p class="text-sm text-slate-500">Passionate about photography & cultural studies.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="flex items-center space-x-4 mb-16">
+                <i data-lucide="briefcase" class="text-cyan-500 w-8 h-8"></i>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900">Experience & Leadership</h2>
+            </div>
+
+            <div class="space-y-12">
+                <div class="relative pl-8 md:pl-0">
+                    <div class="hidden md:block absolute left-[50%] top-0 bottom-0 w-px bg-slate-200 -translate-x-1/2"></div>
+                    
+                    <!-- Item 1 -->
+                    <div class="md:flex items-center justify-between w-full mb-8">
+                        <div class="md:w-5/12 text-left md:text-right pr-8 mb-4 md:mb-0">
+                            <h3 class="text-xl font-bold text-slate-900">Class Representative</h3>
+                            <div class="text-cyan-600 font-medium text-sm mt-1">Hindu College</div>
+                            <div class="text-slate-500 text-sm mt-2">Jan 2024 — Jun 2025</div>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-4 h-4 rounded-full bg-cyan-500 border-4 border-slate-50 transform md:-translate-x-1/2 mt-1.5 md:mt-0 z-10 box-content"></div>
+                        <div class="md:w-5/12 pl-0 md:pl-8">
+                            <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
+                                <p class="text-slate-600 text-sm">
+                                    Awarded Great Excellence Class Representative (2024) for exemplary leadership, student advocacy, and effective coordination between students and faculty.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="md:flex items-center justify-between w-full mb-8 flex-row-reverse">
+                        <div class="md:w-5/12 text-left pl-8 mb-4 md:mb-0">
+                            <h3 class="text-xl font-bold text-slate-900">Field Researcher</h3>
+                            <div class="text-cyan-600 font-medium text-sm mt-1">Delhi Election Survey (DALES)</div>
+                            <div class="text-slate-500 text-sm mt-2">Feb 2025</div>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-4 h-4 rounded-full bg-slate-300 border-4 border-slate-50 transform md:-translate-x-1/2 mt-1.5 md:mt-0 z-10 box-content"></div>
+                        <div class="md:w-5/12 pr-0 md:pr-8 text-left md:text-right">
+                            <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
+                                <p class="text-slate-600 text-sm">
+                                    Conducted on-ground field research and data collection for the comprehensive Delhi Election Survey 2025.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="md:flex items-center justify-between w-full mb-8">
+                        <div class="md:w-5/12 text-left md:text-right pr-8 mb-4 md:mb-0">
+                            <h3 class="text-xl font-bold text-slate-900">Research Workshop Participant</h3>
+                            <div class="text-cyan-600 font-medium text-sm mt-1">Societal Psychology Lab (LSE & JNU)</div>
+                            <div class="text-slate-500 text-sm mt-2">Sep 2023</div>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-4 h-4 rounded-full bg-slate-300 border-4 border-slate-50 transform md:-translate-x-1/2 mt-1.5 md:mt-0 z-10 box-content"></div>
+                        <div class="md:w-5/12 pl-0 md:pl-8">
+                            <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
+                                <p class="text-slate-600 text-sm">
+                                    Participated in an interdisciplinary research workshop focusing on societal psychology, organized by the London School of Economics (LSE) and Jawaharlal Nehru University.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="md:flex items-center justify-between w-full mb-8 flex-row-reverse">
+                        <div class="md:w-5/12 text-left pl-8 mb-4 md:mb-0">
+                            <h3 class="text-xl font-bold text-slate-900">Event Lead</h3>
+                            <div class="text-cyan-600 font-medium text-sm mt-1">Farewell 2023, BA Programme</div>
+                            <div class="text-slate-500 text-sm mt-2">2023</div>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-4 h-4 rounded-full bg-slate-300 border-4 border-slate-50 transform md:-translate-x-1/2 mt-1.5 md:mt-0 z-10 box-content"></div>
+                        <div class="md:w-5/12 pr-0 md:pr-8 text-left md:text-right">
+                            <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
+                                <p class="text-slate-600 text-sm">
+                                    Led the planning and execution of the department's farewell event, managing logistics, budgeting, and team coordination.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-24 bg-slate-100/50 border-y border-slate-200/60">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="flex items-center space-x-4 mb-12">
+                <i data-lucide="book-open" class="text-cyan-500 w-8 h-8"></i>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900">Education</h2>
+            </div>
+
+            <div class="grid gap-6">
+                <div class="bg-white border border-slate-200 p-8 rounded-2xl shadow-sm hover:border-cyan-500/30 hover:shadow-md transition-all flex flex-col md:flex-row justify-between items-start md:items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-1">Bachelor of Arts</h3>
+                        <div class="text-cyan-600 font-medium mb-3">Hindu College, University of Delhi</div>
+                    </div>
+                    <div class="text-right mt-4 md:mt-0">
+                        <div class="inline-block bg-slate-100 text-slate-700 px-4 py-1.5 rounded-full text-sm font-semibold mb-2 border border-slate-200">
+                            CGPA: 7.07
+                        </div>
+                        <div class="text-slate-500 text-sm">Expected Graduation</div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white border border-slate-200 shadow-sm p-6 rounded-xl">
+                        <div class="text-slate-400 text-sm mb-2">2021</div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1">Class XII (Senior Secondary)</h3>
+                        <div class="text-slate-500 text-sm mb-4">National Institute of Open Schooling</div>
+                        <div class="text-cyan-600 font-medium">50.6%</div>
+                    </div>
+                    
+                    <div class="bg-white border border-slate-200 shadow-sm p-6 rounded-xl">
+                        <div class="text-slate-400 text-sm mb-2">2012</div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1">Class X (Secondary)</h3>
+                        <div class="text-slate-500 text-sm mb-4">Ganga Happy Secondary School</div>
+                        <div class="text-cyan-600 font-medium">CGPA: 6.6</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center space-x-4 mb-16">
+                <i data-lucide="code" class="text-cyan-500 w-8 h-8"></i>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900">Skills & Expertise</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Column 1 -->
+                <div class="space-y-6">
+                    <div class="bg-white border border-slate-200 shadow-sm p-6 rounded-2xl h-full">
+                        <h3 class="text-xl font-bold text-slate-900 mb-6 flex items-center">
+                            <i data-lucide="terminal" class="w-5 h-5 mr-3 text-cyan-500"></i> Technical & Tools
+                        </h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-slate-600">Data Analytics (SQL, Excel, Power BI)</span>
+                                    <span class="text-cyan-600 font-medium">Superior</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-1.5">
+                                    <div class="bg-cyan-500 h-1.5 rounded-full" style="width: 90%;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-slate-600">Web Tech (HTML, CSS, JS)</span>
+                                    <span class="text-cyan-600 font-medium">Superior</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-1.5">
+                                    <div class="bg-cyan-500 h-1.5 rounded-full" style="width: 80%;"></div>
+                                </div>
+                            </div>
+                            <div class="pt-4 flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-slate-50 text-slate-600 text-xs rounded-md border border-slate-200">Tableau</span>
+                                <span class="px-3 py-1 bg-slate-50 text-slate-600 text-xs rounded-md border border-slate-200">Google Sheets</span>
+                                <span class="px-3 py-1 bg-slate-50 text-slate-600 text-xs rounded-md border border-slate-200">Notion</span>
+                                <span class="px-3 py-1 bg-slate-50 text-slate-600 text-xs rounded-md border border-slate-200">MS Word</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2 -->
+                <div class="space-y-6">
+                    <div class="bg-white border border-slate-200 shadow-sm p-6 rounded-2xl h-full">
+                        <h3 class="text-xl font-bold text-slate-900 mb-6 flex items-center">
+                            <i data-lucide="database" class="w-5 h-5 mr-3 text-purple-500"></i> Research & Strategy
+                        </h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-slate-600">Qualitative Research</span>
+                                    <span class="text-purple-600 font-medium">Superior</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-1.5">
+                                    <div class="bg-purple-500 h-1.5 rounded-full" style="width: 95%;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-slate-600">Consulting Frameworks</span>
+                                    <span class="text-purple-600 font-medium">Advanced</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-1.5">
+                                    <div class="bg-purple-500 h-1.5 rounded-full" style="width: 85%;"></div>
+                                </div>
+                            </div>
+                            <div class="pt-4 flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-slate-50 text-slate-600 text-xs rounded-md border border-slate-200">SWOT</span>
+                                <span class="px-3 py-1 bg-slate-50 text-slate-600 text-xs rounded-md border border-slate-200">MECE</span>
+                                <span class="px-3 py-1 bg-slate-50 text-slate-600 text-xs rounded-md border border-slate-200">Porter's Five Forces</span>
+                                <span class="px-3 py-1 bg-slate-50 text-slate-600 text-xs rounded-md border border-slate-200">Data Interpretation</span>
+                                <span class="px-3 py-1 bg-slate-50 text-slate-600 text-xs rounded-md border border-slate-200">Tech Trend Analysis</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 3 -->
+                <div class="space-y-6">
+                    <div class="bg-white border border-slate-200 shadow-sm p-6 rounded-2xl h-full">
+                        <h3 class="text-xl font-bold text-slate-900 mb-6 flex items-center">
+                            <i data-lucide="user" class="w-5 h-5 mr-3 text-emerald-500"></i> Leadership & Interpersonal
+                        </h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-slate-600">Team Coordination & Leadership</span>
+                                    <span class="text-emerald-600 font-medium">Distinguished</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-1.5">
+                                    <div class="bg-emerald-500 h-1.5 rounded-full" style="width: 100%;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-slate-600">Problem Solving & Crisis Mgmt</span>
+                                    <span class="text-emerald-600 font-medium">Distinguished</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-1.5">
+                                    <div class="bg-emerald-500 h-1.5 rounded-full" style="width: 90%;"></div>
+                                </div>
+                            </div>
+                            <div class="pt-4 flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-slate-50 text-slate-600 text-xs rounded-md border border-slate-200">Emotional Intelligence</span>
+                                <span class="px-3 py-1 bg-slate-50 text-slate-600 text-xs rounded-md border border-slate-200">Assertive Comm</span>
+                                <span class="px-3 py-1 bg-slate-50 text-slate-600 text-xs rounded-md border border-slate-200">Negotiation</span>
+                                <span class="px-3 py-1 bg-slate-50 text-slate-600 text-xs rounded-md border border-slate-200">Peer Mentoring</span>
+                                <span class="px-3 py-1 bg-slate-50 text-slate-600 text-xs rounded-md border border-slate-200">Ethics</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-slate-100/50 border-t border-slate-200/60">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-8">Let's Connect</h2>
+            <p class="text-slate-600 text-lg mb-12 max-w-2xl mx-auto">
+                Whether you have a question, want to discuss geopolitics, or talk about data analysis, my inbox is always open.
+            </p>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6 mb-16">
+                <a href="mailto:NITINGHSS@GMAIL.COM" class="flex items-center space-x-3 bg-white border border-slate-200 shadow-sm px-6 py-4 rounded-xl hover:border-cyan-500 hover:text-cyan-600 transition-all w-full md:w-auto text-slate-700">
+                    <i data-lucide="mail" class="text-cyan-500 w-5 h-5"></i>
+                    <span class="font-medium">NITINGHSS@GMAIL.COM</span>
+                </a>
+                
+                <a href="tel:9971721097" class="flex items-center space-x-3 bg-white border border-slate-200 shadow-sm px-6 py-4 rounded-xl hover:border-cyan-500 hover:text-cyan-600 transition-all w-full md:w-auto text-slate-700">
+                    <i data-lucide="phone" class="text-cyan-500 w-5 h-5"></i>
+                    <span class="font-medium">9971721097</span>
+                </a>
+                
+                <div class="flex items-center space-x-3 bg-white border border-slate-200 shadow-sm px-6 py-4 rounded-xl w-full md:w-auto cursor-default text-slate-700">
+                    <i data-lucide="map-pin" class="text-cyan-500 w-5 h-5"></i>
+                    <span class="font-medium">Delhi, India</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-slate-200 text-center text-slate-500 text-sm bg-white">
+        <p>© <span id="year"></span> Nitin Kumar. Designed & Built with HTML, CSS & JS.</p>
+    </footer>
+
+    <!-- JavaScript logic -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Set Current Year in Footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Scroll to Section
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Handle Scroll Events (Navbar styling & Active section)
+        const navbar = document.getElementById('navbar');
+        const sections = document.querySelectorAll('section');
+        const navBtns = document.querySelectorAll('.nav-btn');
+
+        window.addEventListener('scroll', () => {
+            // Navbar Styling
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/90', 'backdrop-blur-md', 'border-b', 'border-slate-200', 'py-4');
+                navbar.classList.remove('bg-transparent', 'py-6');
+            } else {
+                navbar.classList.remove('bg-white/90', 'backdrop-blur-md', 'border-b', 'border-slate-200', 'py-4');
+                navbar.classList.add('bg-transparent', 'py-6');
+            }
+
+            // Active Section Tracking
+            let currentSection = 'home';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= (sectionTop - 150)) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+
+            // Update Nav Buttons
+            navBtns.forEach(btn => {
+                btn.classList.remove('text-cyan-600');
+                btn.classList.add('text-slate-500');
+                
+                if (btn.getAttribute('data-target') === currentSection) {
+                    btn.classList.remove('text-slate-500');
+                    btn.classList.add('text-cyan-600');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
