@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nitin Kumar — Curriculum Vitae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:    #0e0e12;
+    --paper:  #f6f3ed;
+    --gold:   #b8933a;
+    --gold-lt:#d4ae60;
+    --muted:  #6b6660;
+    --line:   #d9d3c7;
+    --accent: #2c3e50;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── Noise texture overlay ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Page shell ── */
+  .page {
+    position: relative; z-index: 1;
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 0 32px 80px;
+  }
+
+  /* ── Header ── */
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 40px;
+    padding: 72px 0 40px;
+    border-bottom: 1px solid var(--gold);
+    animation: fadeUp .9s ease both;
+  }
+
+  .name-block h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .name-block h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .name-block .tagline {
+    margin-top: 10px;
+    font-size: .8rem;
+    font-weight: 500;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .contact-block {
+    text-align: right;
+    font-size: .82rem;
+    color: var(--muted);
+    line-height: 2;
+  }
+
+  .contact-block a {
+    color: var(--gold);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .contact-block a:hover { color: var(--ink); }
+
+  /* ── Gold rule ornament ── */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 52px 0 0;
+    opacity: 0;
+    animation: fadeUp .7s ease forwards;
+  }
+  .ornament::before, .ornament::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+  .ornament span {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  /* ── Main two-column layout ── */
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 64px;
+    margin-top: 48px;
+  }
+
+  /* ── Section titles ── */
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-weight: 400;
+    letter-spacing: .03em;
+    color: var(--accent);
+    margin-bottom: 24px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0;
+    width: 40px; height: 2px;
+    background: var(--gold);
+  }
+
+  /* ── Entry cards ── */
+  .entry {
+    margin-bottom: 36px;
+    padding-left: 20px;
+    border-left: 1px solid var(--line);
+    transition: border-color .3s;
+  }
+  .entry:hover { border-color: var(--gold-lt); }
+
+  .entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+
+  .entry-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .entry-date {
+    font-size: .72rem;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  .entry-sub {
+    font-size: .8rem;
+    font-weight: 500;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .entry-desc {
+    font-size: .88rem;
+    color: #444;
+    line-height: 1.75;
+  }
+
+  .entry-desc ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .entry-desc ul li {
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 4px;
+  }
+
+  .entry-desc ul li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--gold);
+    font-size: .7rem;
+    top: 4px;
+  }
+
+  /* ── Education table ── */
+  .edu-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .87rem;
+    margin-bottom: 12px;
+  }
+  .edu-table td {
+    padding: 8px 12px 8px 0;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+    color: #444;
+  }
+  .edu-table td:first-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--ink);
+    width: 55%;
+  }
+  .edu-table td:last-child {
+    color: var(--muted);
+    text-align: right;
+    font-size: .78rem;
+    letter-spacing: .06em;
+  }
+
+  /* ── Sidebar ── */
+  .sidebar section {
+    margin-bottom: 40px;
+  }
+
+  /* ── Skills pills ── */
+  .skill-group {
+    margin-bottom: 16px;
+  }
+  .skill-label {
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill {
+    font-size: .75rem;
+    padding: 4px 12px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    color: var(--muted);
+    transition: all .2s;
+    cursor: default;
+  }
+  .pill:hover {
+    border-color: var(--gold);
+    color: var(--ink);
+  }
+
+  /* ── Language bars ── */
+  .lang-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: .85rem;
+  }
+  .lang-bar-wrap {
+    flex: 1;
+    height: 2px;
+    background: var(--line);
+    margin: 0 12px;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .lang-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-lt));
+    border-radius: 2px;
+    animation: growBar 1.2s ease both;
+  }
+  @keyframes growBar { from { width: 0 } }
+
+  /* ── Interests ── */
+  .interest-item {
+    font-size: .84rem;
+    color: #555;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .interest-item::before {
+    content: '◈';
+    color: var(--gold);
+    font-size: .6rem;
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+
+  /* ── Footer ── */
+  footer {
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: .72rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  footer .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 300;
+    font-style: italic;
+    letter-spacing: .05em;
+    color: var(--gold);
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .main-col > section {
+    opacity: 0;
+    animation: fadeUp .7s ease forwards;
+  }
+  .main-col > section:nth-child(1) { animation-delay: .15s; }
+  .main-col > section:nth-child(2) { animation-delay: .25s; }
+  .main-col > section:nth-child(3) { animation-delay: .35s; }
+
+  .sidebar section {
+    opacity: 0;
+    animation: fadeUp .7s ease forwards;
+  }
+  .sidebar section:nth-child(1) { animation-delay: .3s; }
+  .sidebar section:nth-child(2) { animation-delay: .4s; }
+  .sidebar section:nth-child(3) { animation-delay: .5s; }
+  .sidebar section:nth-child(4) { animation-delay: .6s; }
+
+  /* ── Responsive ── */
+  @media (max-width: 720px) {
+    .layout { grid-template-columns: 1fr; }
+    header  { grid-template-columns: 1fr; }
+    .contact-block { text-align: left; }
+    .sidebar { border-top: 1px solid var(--line); padding-top: 40px; }
+  }
+
+  /* ── Print ── */
+  @media print {
+    body::before { display: none; }
+    .entry:hover { border-color: var(--line); }
+  }
+
+  /* ── Decorative corner marks ── */
+  .page::after {
+    content: '';
+    position: fixed;
+    bottom: 48px; right: 48px;
+    width: 40px; height: 40px;
+    border-right: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+    opacity: .3;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══ Header ══ -->
+  <header>
+    <div class="name-block">
+      <h1>Nitin <em>Kumar</em></h1>
+      <p class="tagline">Political Science · Research · Policy Analysis</p>
+    </div>
+    <div class="contact-block">
+      <div>New Delhi, India</div>
+      <div><a href="tel:+919971721097">+91 99717 21097</a></div>
+      <div><a href="mailto:nitinghss@gmail.com">nitinghss@gmail.com</a></div>
+    </div>
+  </header>
+
+  <div class="ornament" style="animation-delay:.1s">
+    <span>Curriculum Vitae</span>
+  </div>
+
+  <!-- ══ Two-column body ══ -->
+  <div class="layout">
+
+    <!-- ── Main Column ── -->
+    <div class="main-col">
+
+      <!-- Education -->
+      <section>
+        <h2 class="section-title">Education</h2>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">BA Programme — Political Science</span>
+            <span class="entry-date">2021 – Jun 2025</span>
+          </div>
+          <div class="entry-sub">University of Delhi · Hindu College &nbsp;·&nbsp; CGPA 7.5</div>
+          <div class="entry-desc">Major focus areas: India's Foreign Policy, Introduction to International Relations, Public Administration, and Comparative Politics.</div>
+        </div>
+
+        <table class="edu-table">
+          <tr>
+            <td>Humanities (Class XII)</td>
+            <td>NIOS Board</td>
+            <td>50% · Jul 2021</td>
+          </tr>
+          <tr>
+            <td>Secondary Education (Class X)</td>
+            <td>CBSE Board</td>
+            <td>6.4 CGPA · May 2012</td>
+          </tr>
+        </table>
+      </section>
+
+      <!-- Experience & Leadership -->
+      <section>
+        <h2 class="section-title">Experience &amp; Leadership</h2>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Field Researcher — Delhi Election Survey 2025</span>
+            <span class="entry-date">Feb 2025</span>
+          </div>
+          <div class="entry-sub">Data Action Lab for Emerging Societies (DALES)</div>
+          <div class="entry-desc"><ul>
+            <li>Conducted on-ground research, collecting and analyzing 1,600+ data samples.</li>
+            <li>Contributed to empirical electoral research and policy insights.</li>
+          </ul></div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Organising Committee Member</span>
+            <span class="entry-date">2024</span>
+          </div>
+          <div class="entry-sub">Premchand Parliamentary Debate Tournament · Deb-Soc</div>
+          <div class="entry-desc"><ul>
+            <li>Contributed to one of India's most prestigious debating tournaments with 300+ participants.</li>
+            <li>Secured ₹50,000 in sponsorships, ensuring the event's financial viability.</li>
+          </ul></div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">International Yoga Day Organiser</span>
+            <span class="entry-date">Jun 2024</span>
+          </div>
+          <div class="entry-sub">National Service Scheme (NSS)</div>
+          <div class="entry-desc"><ul>
+            <li>Spearheaded event coordination, logistics, and outreach under the NSS initiative.</li>
+            <li>Promoted holistic well-being through active student participation.</li>
+          </ul></div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Best Class Representative Award</span>
+            <span class="entry-date">May 2024</span>
+          </div>
+          <div class="entry-sub">BA Programme Department · Hindu College</div>
+          <div class="entry-desc"><ul>
+            <li>Recognized for outstanding leadership and advocacy.</li>
+            <li>Facilitated effective communication between students and faculty.</li>
+          </ul></div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Research Workshop Participant</span>
+            <span class="entry-date">Sep 2023</span>
+          </div>
+          <div class="entry-sub">Societal Psychology Lab · LSE &amp; JNU</div>
+          <div class="entry-desc"><ul>
+            <li>Participated in an interdisciplinary workshop co-organized by LSE and JNU.</li>
+            <li>Gained expertise in qualitative and quantitative research methods.</li>
+          </ul></div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Farewell Organiser</span>
+            <span class="entry-date">May 2023</span>
+          </div>
+          <div class="entry-sub">BA Programme Department · Hindu College</div>
+          <div class="entry-desc"><ul>
+            <li>Led planning and execution of a 100+ attendee departmental farewell event.</li>
+            <li>Managed logistics, budgeting, and team coordination end-to-end.</li>
+          </ul></div>
+        </div>
+
+      </section>
+
+    </div><!-- /main-col -->
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar">
+
+      <section>
+        <h2 class="section-title">Skills</h2>
+
+        <div class="skill-group">
+          <div class="skill-label">Research &amp; Analysis</div>
+          <div class="pills">
+            <span class="pill">Field Surveys</span>
+            <span class="pill">Qualitative Research</span>
+            <span class="pill">Electoral Studies</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-label">Technical</div>
+          <div class="pills">
+            <span class="pill">Excel &amp; Power Query</span>
+            <span class="pill">Pivot Tables</span>
+            <span class="pill">Index-Match</span>
+            <span class="pill">Basic HTML</span>
+            <span class="pill">Cyber Awareness</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-label">Productivity</div>
+          <div class="pills">
+            <span class="pill">MS Office Suite</span>
+            <span class="pill">Google Workspace</span>
+            <span class="pill">Canva</span>
+            <span class="pill">Adobe Express</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-label">Soft Skills</div>
+          <div class="pills">
+            <span class="pill">Public Speaking</span>
+            <span class="pill">Peer Mentoring</span>
+            <span class="pill">Event Management</span>
+            <span class="pill">Vision-Driven Planning</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Languages</h2>
+        <div class="lang-item">
+          <span>English</span>
+          <div class="lang-bar-wrap"><div class="lang-bar" style="width:95%"></div></div>
+          <span style="font-size:.72rem;color:var(--muted)">Fluent</span>
+        </div>
+        <div class="lang-item">
+          <span>Hindi</span>
+          <div class="lang-bar-wrap"><div class="lang-bar" style="width:100%;animation-delay:.2s"></div></div>
+          <span style="font-size:.72rem;color:var(--muted)">Fluent</span>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Interests</h2>
+        <div class="interest-item">Global Security, Counterterrorism &amp; Cyber Warfare</div>
+        <div class="interest-item">Nuclear Non-Proliferation &amp; Peacekeeping</div>
+        <div class="interest-item">Foreign Policy Analysis — US, China, India</div>
+        <div class="interest-item">Ancient History &amp; Cultural Diplomacy</div>
+        <div class="interest-item">Photography &amp; Visual Storytelling</div>
+        <div class="interest-item">AI, Machine Learning &amp; Cybersecurity</div>
+      </section>
+
+    </aside><!-- /sidebar -->
+
+  </div><!-- /layout -->
+
+  <!-- ══ Footer ══ -->
+  <footer>
+    <span class="logo">Nitin Kumar</span>
+    <span>New Delhi · India · 2025</span>
+  </footer>
+
+</div><!-- /page -->
+</body>
+</html>
